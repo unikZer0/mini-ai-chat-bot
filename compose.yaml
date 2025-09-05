@@ -1,0 +1,23 @@
+services:
+  fastapi:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: fast001
+    depends_on:
+      - mydb
+    ports:
+      - "8000:8000"
+
+  mydb:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: mydb
+    ports:
+      - "5432:5432"
+
+networks:
+  default:
+    driver: bridge
